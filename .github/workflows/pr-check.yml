@@ -1,0 +1,58 @@
+name: PR Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  check:
+    name: PR Quality Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Check for type errors
+        run: yarn build
+
+      - name: Run lint
+        run: yarn lint
+
+      - name: Run tests with coverage
+        run: yarn test -- --coverage
+
+      - name: Check changed files
+        id: changed
+        uses: tj-actions/changed-files@v44
+        with:
+          files: |
+            apps/**
+            packages/**
+
+      - name: Comment on PR
+        if: steps.changed.outputs.any_changed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const changedFiles = '${{ steps.changed.outputs.all_changed_files }}'.split(' ');
+            const apps = new Set();
+            changedFiles.forEach(file => {
+              if (file.startsWith('apps/')) {
+                apps.add(file.split('/')[1]);
+              }
+            });
+
+            if (apps.size > 0) {
+              console.log(`Changed apps: ${[...apps].join(', ')}`);
+            }
