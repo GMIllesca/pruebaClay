@@ -404,6 +404,10 @@ El sistema incluye alertas automáticas que pueden enviarse a Slack cuando ocurr
 4. Copia la URL del webhook
 5. Añádela a tu `.env`:
 
+```env
+SLACK_WEBHOOK_URL=https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX
+```
+
 ### Eventos que generan alertas
 
 | Evento | Nivel | Descripción |

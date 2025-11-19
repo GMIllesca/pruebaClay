@@ -61,9 +61,7 @@ export function EventFilters({ filters, onFiltersChange }: EventFiltersProps) {
   return (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Event Type
-        </label>
+        <label className="block text-sm font-medium text-gray-700 mb-1">Event Type</label>
         <select
           value={filters.eventType || ''}
           onChange={handleEventTypeChange}
@@ -79,9 +77,7 @@ export function EventFilters({ filters, onFiltersChange }: EventFiltersProps) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Time Range
-        </label>
+        <label className="block text-sm font-medium text-gray-700 mb-1">Time Range</label>
         <div className="flex gap-2">
           {['1h', '6h', '24h', '7d'].map((range) => (
             <button

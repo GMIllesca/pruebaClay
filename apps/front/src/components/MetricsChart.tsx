@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface MetricsChartProps {
   data?: Record<string, number>;
@@ -26,9 +18,7 @@ export function MetricsChart({ data }: MetricsChartProps) {
 
   if (chartData.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-gray-500">
-        No data available
-      </div>
+      <div className="h-64 flex items-center justify-center text-gray-500">No data available</div>
     );
   }
 

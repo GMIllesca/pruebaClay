@@ -24,20 +24,24 @@ export class MetricsService {
     const totalEvents = await this.eventModel.countDocuments().exec();
 
     // Events per minute (last 5 minutes average)
-    const recentEvents = await this.eventModel.countDocuments({
-      timestamp: { $gte: fiveMinutesAgo },
-    }).exec();
+    const recentEvents = await this.eventModel
+      .countDocuments({
+        timestamp: { $gte: fiveMinutesAgo },
+      })
+      .exec();
     const eventsPerMinute = Math.round(recentEvents / 5);
 
     // Events by type
-    const eventsByType = await this.eventModel.aggregate([
-      {
-        $group: {
-          _id: '$eventType',
-          count: { $sum: 1 },
+    const eventsByType = await this.eventModel
+      .aggregate([
+        {
+          $group: {
+            _id: '$eventType',
+            count: { $sum: 1 },
+          },
         },
-      },
-    ]).exec();
+      ])
+      .exec();
 
     const eventsByTypeMap: Record<string, number> = {};
     for (const item of eventsByType) {
@@ -45,27 +49,29 @@ export class MetricsService {
     }
 
     // Average processing time (difference between processedAt and timestamp)
-    const processingTimeAgg = await this.eventModel.aggregate([
-      {
-        $match: {
-          processedAt: { $exists: true },
-          timestamp: { $gte: fiveMinutesAgo },
-        },
-      },
-      {
-        $project: {
-          processingTime: {
-            $subtract: ['$processedAt', { $toDate: '$timestamp' }],
+    const processingTimeAgg = await this.eventModel
+      .aggregate([
+        {
+          $match: {
+            processedAt: { $exists: true },
+            timestamp: { $gte: fiveMinutesAgo },
           },
         },
-      },
-      {
-        $group: {
-          _id: null,
-          avgTime: { $avg: '$processingTime' },
+        {
+          $project: {
+            processingTime: {
+              $subtract: ['$processedAt', { $toDate: '$timestamp' }],
+            },
+          },
         },
-      },
-    ]).exec();
+        {
+          $group: {
+            _id: null,
+            avgTime: { $avg: '$processingTime' },
+          },
+        },
+      ])
+      .exec();
 
     const averageProcessingTime = processingTimeAgg[0]?.avgTime || 0;
 
@@ -80,7 +86,8 @@ export class MetricsService {
 
   async getHealth(): Promise<HealthResponseDto> {
     const mongoConnected = this.connection.readyState === 1;
-    const kafkaConnected = this.kafkaService.isKafkaConnected() &&
+    const kafkaConnected =
+      this.kafkaService.isKafkaConnected() &&
       this.kafkaProducer.isProducerConnected() &&
       this.kafkaConsumer.isConsumerConnected();
 
@@ -93,10 +100,7 @@ export class MetricsService {
     }
 
     // Get last event
-    const lastEvent = await this.eventModel
-      .findOne()
-      .sort({ createdAt: -1 })
-      .exec();
+    const lastEvent = await this.eventModel.findOne().sort({ createdAt: -1 }).exec();
 
     return {
       status,
@@ -112,27 +116,26 @@ export class MetricsService {
     endTime: number,
     interval: number = 60000, // 1 minute default
   ): Promise<{ time: number; count: number }[]> {
-    const events = await this.eventModel.aggregate([
-      {
-        $match: {
-          timestamp: { $gte: startTime, $lte: endTime },
-        },
-      },
-      {
-        $group: {
-          _id: {
-            $subtract: [
-              '$timestamp',
-              { $mod: ['$timestamp', interval] },
-            ],
+    const events = await this.eventModel
+      .aggregate([
+        {
+          $match: {
+            timestamp: { $gte: startTime, $lte: endTime },
           },
-          count: { $sum: 1 },
         },
-      },
-      {
-        $sort: { _id: 1 },
-      },
-    ]).exec();
+        {
+          $group: {
+            _id: {
+              $subtract: ['$timestamp', { $mod: ['$timestamp', interval] }],
+            },
+            count: { $sum: 1 },
+          },
+        },
+        {
+          $sort: { _id: 1 },
+        },
+      ])
+      .exec();
 
     return events.map((item) => ({
       time: item._id,

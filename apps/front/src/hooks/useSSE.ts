@@ -7,12 +7,15 @@ export function useSSE(maxEvents: number = 50) {
   const [events, setEvents] = useState<Event[]>([]);
   const [isConnected, setIsConnected] = useState(false);
 
-  const addEvent = useCallback((event: Event) => {
-    setEvents((prev) => {
-      const newEvents = [event, ...prev];
-      return newEvents.slice(0, maxEvents);
-    });
-  }, [maxEvents]);
+  const addEvent = useCallback(
+    (event: Event) => {
+      setEvents((prev) => {
+        const newEvents = [event, ...prev];
+        return newEvents.slice(0, maxEvents);
+      });
+    },
+    [maxEvents],
+  );
 
   useEffect(() => {
     const eventSource = api.createEventStream();

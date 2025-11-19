@@ -2,7 +2,6 @@
 
 import { useEvents } from '@/hooks/useEvents';
 import { useSSE } from '@/hooks/useSSE';
-import { EventFilters as Filters } from '@/lib/api';
 import { EventType } from 'shared-lib/dist/frontend';
 
 interface EventListProps {
@@ -21,7 +20,7 @@ export function EventList({ filters }: EventListProps) {
   const { events: realtimeEvents, isConnected } = useSSE(30);
 
   // Merge realtime and historical events
-  const allEvents = realtimeEvents.length > 0 ? realtimeEvents : (historicalEvents || []);
+  const allEvents = realtimeEvents.length > 0 ? realtimeEvents : historicalEvents || [];
 
   const formatTime = (timestamp: number) => {
     return new Date(timestamp).toLocaleTimeString();
@@ -46,9 +45,7 @@ export function EventList({ filters }: EventListProps) {
   return (
     <div>
       <div className="flex items-center gap-2 mb-4">
-        <span
-          className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`}
-        />
+        <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
         <span className="text-sm text-gray-500">
           {isConnected ? 'Connected to stream' : 'Disconnected'}
         </span>
@@ -78,9 +75,7 @@ export function EventList({ filters }: EventListProps) {
           <tbody className="bg-white divide-y divide-gray-200">
             {allEvents.map((event) => (
               <tr key={event._id} className="hover:bg-gray-50">
-                <td className="px-4 py-3 text-sm text-gray-900">
-                  {formatTime(event.timestamp)}
-                </td>
+                <td className="px-4 py-3 text-sm text-gray-900">{formatTime(event.timestamp)}</td>
                 <td className="px-4 py-3">
                   <span
                     className={`px-2 py-1 text-xs font-medium rounded ${getEventTypeColor(event.eventType)}`}
@@ -88,9 +83,7 @@ export function EventList({ filters }: EventListProps) {
                     {event.eventType}
                   </span>
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-500 font-mono">
-                  {event.userId}
-                </td>
+                <td className="px-4 py-3 text-sm text-gray-500 font-mono">{event.userId}</td>
                 <td className="px-4 py-3 text-sm text-gray-500">
                   {event.metadata ? JSON.stringify(event.metadata) : '-'}
                 </td>
@@ -111,9 +104,7 @@ export function EventList({ filters }: EventListProps) {
         </table>
 
         {allEvents.length === 0 && (
-          <div className="text-center py-8 text-gray-500">
-            No events to display
-          </div>
+          <div className="text-center py-8 text-gray-500">No events to display</div>
         )}
       </div>
     </div>

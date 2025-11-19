@@ -25,7 +25,12 @@ export class MetricsController {
   @ApiOperation({ summary: 'Get events count over time' })
   @ApiQuery({ name: 'startTime', required: true, type: Number })
   @ApiQuery({ name: 'endTime', required: true, type: Number })
-  @ApiQuery({ name: 'interval', required: false, type: Number, description: 'Interval in ms (default 60000)' })
+  @ApiQuery({
+    name: 'interval',
+    required: false,
+    type: Number,
+    description: 'Interval in ms (default 60000)',
+  })
   @ApiResponse({ status: 200, description: 'Timeline data' })
   async getTimeline(
     @Query('startTime') startTime: number,

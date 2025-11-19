@@ -2,10 +2,11 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 import { EventType, EventStatus } from 'shared-lib';
 
-export type EventDocument = Event & Document & {
-  createdAt: Date;
-  updatedAt: Date;
-};
+export type EventDocument = Event &
+  Document & {
+    createdAt: Date;
+    updatedAt: Date;
+  };
 
 @Schema({ timestamps: true, collection: 'events' })
 export class Event {
@@ -21,7 +22,12 @@ export class Event {
   @Prop({ type: Object, default: {} })
   metadata!: Record<string, unknown>;
 
-  @Prop({ type: String, enum: Object.values(EventStatus), default: EventStatus.PENDING, index: true })
+  @Prop({
+    type: String,
+    enum: Object.values(EventStatus),
+    default: EventStatus.PENDING,
+    index: true,
+  })
   status!: EventStatus;
 
   @Prop({ type: Date })

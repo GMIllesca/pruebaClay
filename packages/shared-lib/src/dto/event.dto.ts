@@ -1,4 +1,13 @@
-import { IsEnum, IsNumber, IsObject, IsOptional, IsString, Min, IsArray, ValidateNested } from 'class-validator';
+import {
+  IsEnum,
+  IsNumber,
+  IsObject,
+  IsOptional,
+  IsString,
+  Min,
+  IsArray,
+  ValidateNested,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 import { EventType } from '../enums/event.enum';
 

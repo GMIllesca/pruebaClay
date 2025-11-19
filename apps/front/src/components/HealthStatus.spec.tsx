@@ -22,7 +22,7 @@ describe('HealthStatus', () => {
     render(
       <QueryClientProvider client={queryClient}>
         <HealthStatus />
-      </QueryClientProvider>
+      </QueryClientProvider>,
     );
 
   it('should render health status', () => {

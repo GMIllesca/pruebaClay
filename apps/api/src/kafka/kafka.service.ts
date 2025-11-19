@@ -9,7 +9,9 @@ export class KafkaService implements OnModuleInit, OnModuleDestroy {
   private isConnected = false;
 
   constructor(private configService: ConfigService) {
-    const brokers = this.configService.get<string>('KAFKA_BROKERS')?.split(',') || ['localhost:9092'];
+    const brokers = this.configService.get<string>('KAFKA_BROKERS')?.split(',') || [
+      'localhost:9092',
+    ];
     const clientId = this.configService.get<string>('KAFKA_CLIENT_ID') || 'events-api';
 
     this.kafka = new Kafka({
@@ -65,7 +67,10 @@ export class KafkaService implements OnModuleInit, OnModuleDestroy {
         await this.admin.createTopics({
           topics: topicsToCreate,
         });
-        console.log('Created topics:', topicsToCreate.map((t) => t.topic));
+        console.log(
+          'Created topics:',
+          topicsToCreate.map((t) => t.topic),
+        );
       }
     } catch (error) {
       console.error('Failed to create topics:', error);

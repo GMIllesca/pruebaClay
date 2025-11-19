@@ -31,12 +31,8 @@ describe('api', () => {
 
       await api.getEvents({ eventType: 'click', limit: 10 });
 
-      expect(fetch).toHaveBeenCalledWith(
-        expect.stringContaining('eventType=click')
-      );
-      expect(fetch).toHaveBeenCalledWith(
-        expect.stringContaining('limit=10')
-      );
+      expect(fetch).toHaveBeenCalledWith(expect.stringContaining('eventType=click'));
+      expect(fetch).toHaveBeenCalledWith(expect.stringContaining('limit=10'));
     });
 
     it('should throw error on failed request', async () => {
@@ -85,9 +81,7 @@ describe('api', () => {
 
       api.createEventStream();
 
-      expect(mockEventSource).toHaveBeenCalledWith(
-        'http://localhost:4000/events/stream'
-      );
+      expect(mockEventSource).toHaveBeenCalledWith('http://localhost:4000/events/stream');
     });
   });
 });

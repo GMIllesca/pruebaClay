@@ -52,9 +52,7 @@ describe('EventsController', () => {
   describe('createBatch', () => {
     it('should create batch events', async () => {
       const batchDto = {
-        events: [
-          { eventType: EventType.CLICK, userId: 'user1', timestamp: Date.now() },
-        ],
+        events: [{ eventType: EventType.CLICK, userId: 'user1', timestamp: Date.now() }],
       };
       mockEventsService.createBatch.mockResolvedValue({ success: true, count: 1 });
 

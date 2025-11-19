@@ -48,9 +48,7 @@ export function HealthStatus() {
               />
               MongoDB
             </div>
-            <div className="text-gray-400">
-              Uptime: {formatUptime(health?.uptime)}
-            </div>
+            <div className="text-gray-400">Uptime: {formatUptime(health?.uptime)}</div>
           </div>
         </>
       )}

@@ -15,7 +15,8 @@ export class KafkaConsumerService implements OnModuleInit, OnModuleDestroy {
     private configService: ConfigService,
     private alertsService: AlertsService,
   ) {
-    const groupId = this.configService.get<string>('KAFKA_CONSUMER_GROUP') || 'events-consumer-group';
+    const groupId =
+      this.configService.get<string>('KAFKA_CONSUMER_GROUP') || 'events-consumer-group';
 
     this.consumer = this.kafkaService.getKafka().consumer({
       groupId,

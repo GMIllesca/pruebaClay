@@ -5,9 +5,7 @@ import { MetricsService } from './metrics.service';
 import { Event, EventSchemaFactory } from '../events/schemas/event.schema';
 
 @Module({
-  imports: [
-    MongooseModule.forFeature([{ name: Event.name, schema: EventSchemaFactory }]),
-  ],
+  imports: [MongooseModule.forFeature([{ name: Event.name, schema: EventSchemaFactory }])],
   controllers: [MetricsController],
   providers: [MetricsService],
   exports: [MetricsService],
