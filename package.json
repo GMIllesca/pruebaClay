@@ -1,0 +1,37 @@
+{
+  "name": "events-system",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "build:api": "turbo run build --filter=api",
+    "build:front": "turbo run build --filter=front",
+    "build:shared-lib": "turbo run build --filter=shared-lib",
+    "start:api": "yarn workspace api start:prod",
+    "start:front": "yarn workspace front start",
+    "test": "turbo run test",
+    "test:api": "turbo run test --filter=api",
+    "test:front": "turbo run test --filter=front",
+    "lint": "turbo run lint",
+    "lint:api": "turbo run lint --filter=api",
+    "lint:front": "turbo run lint --filter=front",
+    "lint:fix": "turbo run lint:fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "prettier": "^3.3.3",
+    "eslint": "^8.57.0",
+    "typescript": "^5.6.3"
+  },
+  "packageManager": "yarn@1.22.22",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
