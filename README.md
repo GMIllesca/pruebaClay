@@ -44,7 +44,7 @@ brew install jq
 ```bash
 # Clonar el repositorio
 git clone <repo-url>
-cd pruebaClay
+cd pruebaKafka
 
 # Instalar dependencias
 yarn install
@@ -152,7 +152,7 @@ El script muestra:
 ## Estructura del Proyecto
 
 ```
-pruebaClay/
+pruebaKafka/
 ├── apps/
 │   ├── api/              # NestJS Backend (puerto 4000)
 │   └── front/            # NextJS Frontend (puerto 3000)
